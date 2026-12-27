@@ -12508,22 +12508,23 @@ main>*,.card,.item .t,.dl,.dl span,.note,.m,.row>*,.hero h1,.center h2,.ts,.ts b
 .item .t{flex:1 1 150px}.item .sq,.item .num{flex:none}.ctl{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
 /* ---- Bilgisayar gorunumu ---- */
 @media screen and (min-width:768px){
- body{background:#F3DFAE}
- #app{max-width:760px;box-shadow:0 0 0 2px var(--line),0 18px 50px rgba(43,26,8,.18);background:var(--cream)}
- body[data-v=login] #app,body[data-v=newpw] #app{max-width:480px}
- body:has(.dark){background:#1A0F04}
- .hero{padding:34px 36px 40px}.hero h1{font-size:40px}
- main{padding:8px 36px 32px;gap:14px}
+ body{--w:760px;--g:max(24px,calc((100vw - var(--w))/2));background:var(--cream)}
+ body:has(.dark){background:#1A0F04;--w:560px}
+ #app{max-width:none;box-shadow:none;background:transparent}
+ .hero{padding:26px calc(var(--g) + 8px) 40px}.hero h1{font-size:34px}
+ main{max-width:none;padding:14px var(--g) 44px}
+ body[data-v=login],body[data-v=newpw]{--w:520px}
+ body[data-v=add],body[data-v=edit],body[data-v=qr],body[data-v=neword],body[data-v=pay],body[data-v=pin],body[data-v=pinset],body[data-v=ask],body[data-v=review],body[data-v=product],body[data-v=firm],body[data-v=cust]{--w:680px}
  .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
  .cgrid .card.item{height:100%}
- .btn{padding:18px}
 }
-@media screen and (min-width:1180px){
- #app{max-width:1020px}
- body[data-v=login] #app,body[data-v=newpw] #app{max-width:500px}
- main{padding:8px 48px 40px}
+@media screen and (min-width:1024px){
+ body{--w:1120px}
+ body:has(.dark){--w:560px}
+ body[data-v=login],body[data-v=newpw]{--w:520px}
+ body[data-v=add],body[data-v=edit],body[data-v=qr],body[data-v=neword],body[data-v=pay],body[data-v=pin],body[data-v=pinset],body[data-v=ask],body[data-v=review],body[data-v=product],body[data-v=firm],body[data-v=cust]{--w:680px}
 }
-@media screen and (min-width:768px) and (prefers-color-scheme:dark){body{background:#1A0F04}#app{box-shadow:0 0 0 2px var(--line),0 18px 50px rgba(0,0,0,.5)}}
+@media screen and (min-width:768px) and (prefers-color-scheme:dark){body:not(:has(.dark)){background:var(--cream)}}
 </style></head>
 <body><div id="app"></div>
 <script>
