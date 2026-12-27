@@ -12662,7 +12662,7 @@ else if(EXTRA[v]){h=EXTRA[v]()}
 A.innerHTML=h;
 if(AFTER[v])AFTER[v]();
 if(v=="qr"){var q=qrcode(0,"M");q.addData(link(arg));q.make();$("#qrbox").innerHTML=q.createSvgTag(6,24)}}
-var PUBLIC_URL=(function(){try{if(/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname))return location.origin+location.pathname.replace(/[^\/]*$/,"")}catch(e){}return "https://kovanizqr.netlify.app/"})();
+var PUBLIC_URL="https://begumkutbay.github.io/kovaniz/";
 function link(c){return PUBLIC_URL+"#urun-"+c.replace(/-/g,"")}
 function authDo(up){var em=$("#em").value.trim(),pw=$("#pw").value;if(up&&lrole=="admin"){toast("Yönetici hesabı buradan açılmaz");return}if(!em||pw.length<(up?8:1)){toast(up?"E-posta ve en az 8 karakterli şifre gir":"E-posta ve şifreyi gir");return}
 if(up&&(!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)||/\.(con|cim|vom|cm|ocm)$/i.test(em))){toast("E-posta adresi yanlış yazılmış gibi görünüyor, kontrol et",4500);return}
