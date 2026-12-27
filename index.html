@@ -12420,7 +12420,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 :root{--gold:#F2A900;--brown:#2B1A08;--cream:#FFF4DB;--wax:#FDE29A;--ink2:#6B4A1E;--red:#B3341A;--redbg:#FADFD8;--card:#fff;--line:#FDE29A;--bgdark:#2B1A08}
 @media (prefers-color-scheme:dark){:root{--cream:#2B1A08;--brown:#FFF4DB;--card:#3A2510;--wax:#5A3C14;--line:#5A3C14;--ink2:#E8C98A;--redbg:#5A2418;--red:#FFB4A0}}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
+html{height:100%}body{min-height:100%}
 body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--cream);color:var(--brown);display:flex;justify-content:center}
 #app{width:100%;max-width:440px;min-height:100%;position:relative;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;flex-direction:column}
 .hero{background:var(--gold);color:#2B1A08;padding:28px 24px 34px;position:relative;
@@ -12484,6 +12484,46 @@ input,textarea{width:100%;padding:16px;border:2px solid #D9B05A;border-radius:18
 .lbl svg{width:100%;height:auto;max-width:34mm}
 .lbl b{display:block;font-size:11px}.lbl small{font-size:9px}
 @media print{.sheet,.sheet *{visibility:visible}.sheet{position:absolute;left:0;top:0;width:100%}}
+
+/* ---- Tasma korumasi (telefon) ---- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+input,textarea,select{min-width:0;max-width:100%}input[type=date]{width:100%;min-width:0;-webkit-appearance:none;appearance:none;min-height:56px}main div:has(>input){min-width:0}
+main>*,.card,.item .t,.dl,.dl span,.note,.m,.row>*,.hero h1,.center h2,.ts,.ts b,.ts small,.tl{min-width:0}
+.card,.dl,.dl span,.dl b,.item b,.item small,.note,.m,.hero h1,.center h2,.ts b,.ts small,label,.warn,.tag,td,th,p,small,h1,h2,h3,li{overflow-wrap:anywhere;word-break:break-word}
+.pill{max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+.row{flex-wrap:wrap}
+.toast{max-width:min(92vw,520px);text-align:center;white-space:normal;line-height:1.35;border-radius:22px;width:max-content}
+@media (max-width:380px){
+ .hero{padding:22px 16px 30px}.hero h1{font-size:27px}
+ main{padding:6px 14px 18px}
+ .btn{padding:16px;font-size:16px}
+ .seg button{padding:12px 6px;font-size:15px}
+ .num{font-size:21px;min-width:28px}.sq{width:42px;height:42px}
+ input,textarea{padding:14px;font-size:16px}
+}
+.cgrid{display:flex;flex-direction:column;gap:12px}
+.item .t{flex:1 1 150px}.item .sq,.item .num{flex:none}.ctl{display:flex;align-items:center;gap:10px;flex:none;margin-left:auto}
+/* ---- Bilgisayar gorunumu ---- */
+@media screen and (min-width:768px){
+ body{background:#F3DFAE}
+ #app{max-width:760px;box-shadow:0 0 0 2px var(--line),0 18px 50px rgba(43,26,8,.18);background:var(--cream)}
+ body[data-v=login] #app,body[data-v=newpw] #app{max-width:480px}
+ body:has(.dark){background:#1A0F04}
+ .hero{padding:34px 36px 40px}.hero h1{font-size:40px}
+ main{padding:8px 36px 32px;gap:14px}
+ .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ .cgrid .card.item{height:100%}
+ .btn{padding:18px}
+}
+@media screen and (min-width:1180px){
+ #app{max-width:1020px}
+ body[data-v=login] #app,body[data-v=newpw] #app{max-width:500px}
+ main{padding:8px 48px 40px}
+}
+@media screen and (min-width:768px) and (prefers-color-scheme:dark){body{background:#1A0F04}#app{box-shadow:0 0 0 2px var(--line),0 18px 50px rgba(0,0,0,.5)}}
 </style></head>
 <body><div id="app"></div>
 <script>
@@ -12598,14 +12638,14 @@ function tl(b){var st=[["🐝","Kovan",b.hive+" · "+b.region],["🍯","Hasat",b
 return '<div class="card"><b style="font-size:18px">Balın yolculuğu</b><div class="tl">'+st.map(function(s,i){return '<div class="ts"><span>'+(i+1)+'</span><b>'+s[1]+'</b><small>'+esc(s[2])+'</small></div>'}).join("")+'</div></div>'}
 function avg(b){return b.reviews.length?b.reviews.reduce(function(a,c){return a+c},0)/b.reviews.length:0}
 function hero(inner){return '<div class="hero">'+inner+'</div>'}
-function render(){
+function render(){try{document.body.setAttribute('data-v',cur)}catch(e){}
 var v=cur,h="";
 if(v=="login"){h=hero('<div class="center"><div style="margin:4px auto 14px;width:96px;height:108px;background:#2B1A08;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;font-size:46px" aria-hidden="true">🐝</div><h1 style="font-size:42px">KovanİZ</h1></div>')+
 '<main><p class="center" style="color:var(--ink2)">Balın kaynağını kanıtla, stoğunu takip et.</p><div class="seg"><button class="'+(lrole=="customer"?"on":"")+'" onclick="lrole=\'customer\';render()">Müşteri</button><button class="'+(lrole=="seller"?"on":"")+'" onclick="lrole=\'seller\';render()">İşletme</button></div><p class="center" style="color:var(--ink2);font-size:13px;margin:6px 0 0">'+(lrole=="customer"?"Firmandan aldığın siparişleri ve ödemelerini takip et.":"Satıcı ve yöneticiler buradan girer. Yönetici bölümü içeride PIN ile açılır.")+'</p>'+
 '<div><label for="em">E-posta</label><input id="em" type="email" placeholder="ornek@eposta.com" autocomplete="email"></div><div><label for="pw">Şifre</label><input id="pw" type="password" placeholder="••••••••"></div>'+
 '<button class="btn p" style="padding:18px" onclick="login()">Giriş yap</button><button class="link" onclick="authDo(true)">Hesap oluştur ('+(lrole=="customer"?"müşteri":"işletme")+')</button><button class="link" onclick="forgot()">Şifremi unuttum</button><button class="link" onclick="go(\'priv\')">Gizlilik politikası</button><p class="center" style="color:var(--ink2);font-size:13px">Firmaya bağlı satıcı ve müşteri hesaplarını yönetici düzenler.</p>'+installBox()+'</main>'}
 else if(v=="stock"){h=hero('<div class="row"><h1>'+(isAdm()?"Tüm stok":"Stok")+'</h1><span style="display:flex;gap:8px;align-items:center">'+bell()+'<span class="pill">'+(S.user?esc(S.user.split("@")[0]):"Satıcı")+'</span></span></div>')+'<main>'+bizTabs("stock")+firmBanner()+(xbiz&&(S.firmId||isAdm())?'<button class="btn p" onclick="go(\'today\')">📋 Bugün: ne yapmalıyım?</button>':'')+
-mine().map(function(b){return '<div class="card item">'+(imgOk(b)?'<img class="pimg" style="flex:0 0 100%;max-height:190px" src="'+imgOk(b)+'" alt="'+esc(b.name)+'">':'')+jar(b)+'<div class="t"><b>'+esc(b.name)+'</b><small>Hasat: '+esc(b.date)+' · Doluluk %'+Math.round(Math.max(0,Math.min(b.stock/cap(b),1))*100)+(xprice&&b.price?' · '+money(b.price):'')+'</small>'+barTone(b)+(xscan?'<br><small'+(scanBad(b)?' style="color:var(--red);font-weight:800"':'')+'>Okutma '+b.scan_count+'/'+b.scan_limit+(scanBad(b)?' ⚠':'')+'</small>':'')+(b.stock==0?'<br><span class="warn">Tükendi</span>':lowStock(b)?'<br><span class="warn blink">Kritik stok</span>':'')+'<br><button class="link" style="font-size:14px;padding:6px 10px 6px 0" onclick="pickImg(\''+b.code+'\')">'+(imgOk(b)?"Görseli değiştir":"Görsel ekle")+'</button><button class="link" style="font-size:14px;padding:6px 0" onclick="go(\'edit\',\''+b.code+'\')">Düzenle</button><button class="link" style="font-size:14px;padding:6px 0 6px 10px;font-weight:800" onclick="go(\'qr\',\''+b.code+'\')">QR</button></div><button class="sq" aria-label="Azalt" onclick="adj(\''+b.code+'\',-1)">−</button><span class="num">'+b.stock+'</span><button class="sq p" aria-label="Artır" onclick="adj(\''+b.code+'\',1)">+</button></div>'}).join("")+(mine().length?'':'<p class="center" style="color:var(--ink2)">Henüz parti yok. İlk partiyi ekle.</p>')+
+'<div class="cgrid">'+mine().map(function(b){return '<div class="card item">'+(imgOk(b)?'<img class="pimg" style="flex:0 0 100%;max-height:190px" src="'+imgOk(b)+'" alt="'+esc(b.name)+'">':'')+jar(b)+'<div class="t"><b>'+esc(b.name)+'</b><small>Hasat: '+esc(b.date)+' · Doluluk %'+Math.round(Math.max(0,Math.min(b.stock/cap(b),1))*100)+(xprice&&b.price?' · '+money(b.price):'')+'</small>'+barTone(b)+(xscan?'<br><small'+(scanBad(b)?' style="color:var(--red);font-weight:800"':'')+'>Okutma '+b.scan_count+'/'+b.scan_limit+(scanBad(b)?' ⚠':'')+'</small>':'')+(b.stock==0?'<br><span class="warn">Tükendi</span>':lowStock(b)?'<br><span class="warn blink">Kritik stok</span>':'')+'<br><button class="link" style="font-size:14px;padding:6px 10px 6px 0" onclick="pickImg(\''+b.code+'\')">'+(imgOk(b)?"Görseli değiştir":"Görsel ekle")+'</button><button class="link" style="font-size:14px;padding:6px 0" onclick="go(\'edit\',\''+b.code+'\')">Düzenle</button><button class="link" style="font-size:14px;padding:6px 0 6px 10px;font-weight:800" onclick="go(\'qr\',\''+b.code+'\')">QR</button></div><div class="ctl"><button class="sq" aria-label="Azalt" onclick="adj(\''+b.code+'\',-1)">−</button><span class="num">'+b.stock+'</span><button class="sq p" aria-label="Artır" onclick="adj(\''+b.code+'\',1)">+</button></div></div>'}).join("")+'</div>'+(mine().length?'':'<p class="center" style="color:var(--ink2)">Henüz parti yok. İlk partiyi ekle.</p>')+
 '<div class="sp"></div><button class="btn p" onclick="go(\'add\')">Yeni parti ekle ve QR üret</button><button class="btn" onclick="mode=\'stock\';go(\'scan\')">QR okutarak stok düş</button><button class="btn" onclick="go(\'report\')">Satış raporu</button><button class="btn" onclick="exportList()">Listeyi Excel\'e aktar</button>'+backupBtns()+stockExtra()+'<button class="link" onclick="logout()">Çıkış yap</button><button class="link" onclick="go(\'priv\')">Hesap ve gizlilik</button></main>'}
 else if(v=="add"){h=hero('<h1>Yeni parti</h1>')+'<main>'+[["n","Bal adı","Örn. Karlıova Çiçek Balı"],["r","Bölge","Örn. Karlıova, Bingöl"],["d","Hasat tarihi","GG.AA.YYYY"],["k","Kovan no","Örn. K-12"],["m","Nem (%)","16,8"],["f","HMF (mg/kg)","6,2"],["s","Kavanoz adedi","24"]].concat(xprice?[["p","Kavanoz fiyatı (TL)","350"]]:[]).map(function(x){return '<div><label for="a_'+x[0]+'">'+x[1]+'</label><input id="a_'+x[0]+'" placeholder="'+x[2]+'"></div>'}).join("")+'<div><label for="a_o">Arıcının notu</label><textarea id="a_o" rows="2"></textarea></div><div><label>Ürün görseli (isteğe bağlı)</label><input type="file" accept="image/*" onchange="pickNew(this)"><small id="nimg" style="color:var(--ink2)"></small></div><button class="btn p" onclick="addBatch()">Partiyi kaydet ve QR üret</button><button class="link" onclick="go(\'stock\')">Vazgeç</button></main>'}
 else if(v=="edit"){var b=find(arg);if(!b){go("stock");return}h=hero('<h1>Partiyi düzenle</h1>')+'<main><small style="color:var(--ink2)">Kod: '+esc(b.code)+' (QR değişmez)</small>'+[["n","Bal adı",b.name],["r","Bölge",b.region],["d","Hasat tarihi",b.date],["k","Kovan no",b.hive],["m","Nem (%)",b.moist],["f","HMF (mg/kg)",b.hmf],["s","Stok adedi",b.stock]].concat(xprice?[["p","Kavanoz fiyatı (TL)",b.price||""]]:[]).concat(xscan?[["l","Okutma sınırı (farklı cihaz sayısı)",b.scan_limit]]:[]).map(function(x){return '<div><label for="e_'+x[0]+'">'+x[1]+'</label><input id="e_'+x[0]+'" value="'+esc(x[2])+'"></div>'}).join("")+'<div><label for="e_o">Arıcının notu</label><textarea id="e_o" rows="2">'+esc(b.note)+'</textarea></div>'+imgTag(b)+'<button class="btn" onclick="pickImg(\''+b.code+'\')">'+(imgOk(b)?"Görseli değiştir":"Görsel ekle")+'</button>'+(imgOk(b)?'<button class="btn" onclick="rmImg(\''+b.code+'\')">Görseli kaldır</button>':'')+(xscan?'<button class="btn" onclick="resetScan(\''+b.code+'\')">Okutma sayacını sıfırla ('+b.scan_count+')</button>':'')+'<button class="btn p" onclick="saveEdit(\''+b.code+'\')">Değişiklikleri kaydet</button><button class="link" onclick="go(\'stock\')">Vazgeç</button><button class="link" style="color:var(--red)" onclick="delBatch(\''+b.code+'\')">Partiyi sil</button></main>'}
